@@ -43,7 +43,7 @@
     "@iobroker/web-components": "^0.8.0",
     "@tsconfig/node22": "^22.0.7",
     "@types/node": "^22.20.5",
-    "typescript": "~6.0.3"
+    "typescript": "~7.0.2"
   },
   "bugs": {
     "url": "https://github.com/ioBroker/ioBroker.dwd/issues"
