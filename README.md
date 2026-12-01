@@ -11,8 +11,6 @@
 
 Copyright Deutscher Wetterdienst
 
-Dieser Adapter lädt die Wetterwarnungen vom deutschen Wetterdienst über JSON link.
-
 This adapter loads the weather warnings from the German weather service via JSON link.
 
 **This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
@@ -27,6 +25,7 @@ This adapter loads the weather warnings from the German weather service via JSON
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 - (@GermanBluefox) Added a warning message for users updating from 2.x to 3.x (#334)
+- (@GermanBluefox) Dependencies have been updated
 
 ### 3.1.0 (2026-11-09)
 - (@GermanBluefox) Added the web component `<iob-dwd-warnings>` for Aura, admin and other hosts of `@iobroker/web-components` (`common.webComponents`), see the [documentation](docs/en/README.md#web-component-iob-dwd-warnings); the devices tile got a translated name
