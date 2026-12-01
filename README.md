@@ -21,8 +21,7 @@ This adapter loads the weather warnings from the German weather service via JSON
 -->
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 3.1.1 (2026-12-01)
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 - (@GermanBluefox) Added a warning message for users updating from 2.x to 3.x (#334)
 - (@GermanBluefox) Dependencies have been updated
@@ -38,17 +37,6 @@ This adapter loads the weather warnings from the German weather service via JSON
 
 ### 3.0.1 (2026-10-27)
 - (@GermanBluefox) A truncated JSONP answer of the DWD (no closing `}`) no longer hangs the adapter in an endless loop, it is logged as a parse error
-
-### 3.0.0 (2026-10-11)
-- (@BeSiRe1) Optional warncell ID of a municipality: its warnings are read from the DWD geoserver and written below `warncell.`, in addition to the region (idea from #306 by BeSiRe1)
-- (@GermanBluefox) The vis-2 widget, the devices tile and the instance settings read the first warning from `warning` - `warning0` does not exist
-- (@GermanBluefox) The instance settings now show the warnings that are currently active
-- (@GermanBluefox) The vis widgets were ported to vis-2: the two templates became one widget with a layout setting ([documentation](docs/en/README.md))
-- (@GermanBluefox) New widget for the ioBroker.devices dashboard
-- (@GermanBluefox) Added the 24 missing inland lake regions (Bodensee, Chiemsee, Starnberger See, Müritz, Steinhuder Meer, ...)
-- (@GermanBluefox) The adapter was refactored to TypeScript, the sources are now in `src/` and are compiled to `build/`
-- (@GermanBluefox) The configuration dialog was migrated to JsonConfig
-- (@GermanBluefox) Adapter requires node.js >= 22 now
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
