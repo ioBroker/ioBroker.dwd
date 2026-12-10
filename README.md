@@ -21,6 +21,9 @@ This adapter loads the weather warnings from the German weather service via JSON
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Increased the timeout for reading the warncell from the DWD geoserver to 30 seconds (#346)
+
 ### 3.1.1 (2026-12-01)
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 - (@GermanBluefox) Added a warning message for users updating from 2.x to 3.x (#334)

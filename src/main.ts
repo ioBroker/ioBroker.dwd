@@ -21,6 +21,7 @@ import type {
     WfsFeatureCollection,
 } from './lib/types';
 import {
+    GEOSERVER_TIMEOUT,
     isShownWarning,
     toDwdWarning,
     WARNCELL_ID_PATTERN,
@@ -46,7 +47,11 @@ const WARNING_STATES = [
 /** Map file name per warning type, indexed by `DwdWarning.type` */
 const MAPS = ['gewitter', 'sturm', 'regen', 'schnee', 'nebel', 'frost', 'glatteis', 'tauwetter', 'hitze', 'uv'];
 
-/** The adapter runs in schedule mode - if it is still alive after this time, something hangs */
+/**
+ * The adapter runs in schedule mode - if it is still alive after this time, something hangs.
+ * Worst case of the requests: warncell name 2 × 30 s + 2 s, warnings.json 4 × 15 s + 6 s,
+ * warncell warnings 3 × 30 s + 4 s - about 222 s.
+ */
 const KILL_SWITCH_TIMEOUT = 240_000;
 
 class Dwd extends utils.Adapter {
@@ -389,6 +394,7 @@ class Dwd extends utils.Adapter {
             const { error, data } = await getFileAsync<WfsFeatureCollection<WarncellAreaProperties>>(
                 warncellAreaUrl(warncellId),
                 1,
+                GEOSERVER_TIMEOUT,
             );
             if (data && Array.isArray(data.features)) {
                 if (!data.features.length) {
@@ -472,6 +478,8 @@ class Dwd extends utils.Adapter {
 
         const { error, data } = await getFileAsync<WfsFeatureCollection<WarncellWarningProperties>>(
             warncellWarningsUrl(warncellId),
+            2,
+            GEOSERVER_TIMEOUT,
         );
         if (!data || !Array.isArray(data.features)) {
             // the old values stay, as they do for the region when warnings.json cannot be read
