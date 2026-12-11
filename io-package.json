@@ -27,8 +27,21 @@
       "zh-cn": "德国气象局 (DWD) 的天气警告",
       "uk": "Попередження про погоду від Німецької служби погоди (DWD)"
     },
-    "version": "3.1.1",
+    "version": "3.2.0",
     "news": {
+      "3.2.0": {
+        "en": "Increased the timeout for reading the warncell from the DWD geoserver to 30 seconds (#346)\nWidget can show the warnings of the warncell (#346)\nRetries of the downloads use the adapter's timers, so a pending retry is cleared on unload\nadmin >= 7.6.20 is required",
+        "de": "Timeout für das Lesen der Warnzelle vom DWD-Geoserver auf 30 Sekunden erhöht (#346)\nWidget zeigt Warnungen der Warnzelle an (#346)\nWiederholungen nutzen die Timer des Adapters, ein erneuter Versuch wird gelöscht\nadmin >= 7.6.20 ist nötig",
+        "ru": "Время ожидания чтения ячейки предупреждения с геосервера DWD увеличено до 30 секунд (#346)\nВиджет может отображать предупреждения warncell (#346)\nПри повторных попытках загрузки используются таймеры адаптера, поэтому отложенная повторная попытка удаляется при выгрузке\nтребуется admin >= 7.6.20",
+        "pt": "Aumentou o tempo limite de leitura do warncell do DWD geoserver para 30 s (#346)\nO widget mostra os avisos do warncell (#346)\nAs tentativas de download usam os timers do adaptador, então a pendente é apagada\nadmin >= 7.6.20 é exigido",
+        "nl": "De time-out voor het uitlezen van de warncell van de DWD-geoserver is verlengd tot 30 seconden (#346)\nDe widget kan de waarschuwingen van de waarschuwingscel weergeven (#346)\nBij het opnieuw proberen van de downloads wordt gebruik gemaakt van de timers van de adapter, zodat een nieuwe poging in behandeling is bij het uitladen wordt gewist\nadmin >= 7.6.20 is vereist",
+        "fr": "Le délai de lecture de la Warncell sur le géoserveur DWD a été augmenté à 30 secondes (#346)\nLe widget peut afficher les alertes du Warncell (#346)\nLes retéléchargements utilisent le minuteur de l'adaptateur, donc un nouvel essai est effacé\nadmin >= 7.6.20 est requis",
+        "it": "Aumentato il timeout di lettura del warncell dal geoserver DWD a 30 secondi (#346)\nIl widget può mostrare gli avvisi del warncell (#346)\nI tentativi di download usano i timer dell'adattatore, quindi lo scarico\nadmin >= 7.6.20 è richiesto",
+        "es": "Aumentó el tiempo de espera para leer la celda de aviso del geoservidor DWD a 30 segundos (#346)\nEl widget puede mostrar los avisos de la celda (#346)\nLos reintentos de descarga usan los temporizadores del adaptador, por lo que el reintento se borra al descargar\nadmin >= 7.6.20 es necesario",
+        "pl": "Zwiększono limit czasu odczytu komórki ostrzegawczej z geoserwera DWD do 30 sekund (#346)\nWidżet może wyświetlać ostrzeżenia komórki ostrzegawczej (#346)\nPonowne próby pobierania używają timerów adaptera, więc oczekująca ponowna próba jest usuwana po rozładowaniu\nadmin >= 7.6.20 jest wymagane",
+        "uk": "Збільшено час очікування для читання комірки попередження з геосервера DWD до 30 секунд (#346)\nВіджет може показувати попередження Warncell (#346)\nПовторні спроби завантаження використовують таймери адаптера, тому очікувана повторна спроба видаляється при вивантаженні\nадміністратор >= 7.6.20 обов'язковий",
+        "zh-cn": "将从 DWD 地理服务器读取 warncell 的超时时间延长到 30 秒 (#346)\n控件可以显示 warncell 的警告 (#346)\n重试下载使用适配器的计时器，因此在卸载时会清除待处理的重试\n管理员 >= 7.6.20 是必填项"
+      },
       "3.1.1": {
         "en": "Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`\nAdded a warning message for users updating from 2.x to 3.x (#334)\nDependencies have been updated",
         "de": "Die Kurzform der Webkomponenten-Manifeste (Tag, Name, Symbol, Größe) wurde zu `common.WebComponents` hinzugefügt, sodass Hosts wie Aura die Komponenten vor der Adapterinstallation auflisten können; der Build schreibt es mit `iob-web-components sync-io-package`\nWarnung für Nutzer, die von 2.x auf 3.x updaten, hinzugefügt (#334)\nAbhängigkeiten wurden aktualisiert",

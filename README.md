@@ -21,7 +21,7 @@ This adapter loads the weather warnings from the German weather service via JSON
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.2.0 (2026-12-11)
 - (@GermanBluefox) Increased the timeout for reading the warncell from the DWD geoserver to 30 seconds (#346)
 - (@GermanBluefox) Widget can show the warnings of the warncell (#346)
 - (@GermanBluefox) Retries of the downloads use the adapter's timers, so a pending retry is cleared on unload
@@ -40,9 +40,6 @@ This adapter loads the weather warnings from the German weather service via JSON
 
 ### 3.0.2 (2026-11-01)
 - (@GermanBluefox) Network errors while reading warnings.json are logged as warning instead of error (#319)
-
-### 3.0.1 (2026-10-27)
-- (@GermanBluefox) A truncated JSONP answer of the DWD (no closing `}`) no longer hangs the adapter in an endless loop, it is logged as a parse error
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
