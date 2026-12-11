@@ -1,6 +1,9 @@
 {
     "custom_oids": "Objekt-IDs",
     "instance": "Instanz",
+    "source": "Quelle",
+    "source_region": "Region (Landkreis)",
+    "source_warncell": "Warnzelle (Gemeinde)",
     "layout": "Layout",
     "layout_normal": "Vollständige Warnung",
     "layout_small": "Kompakt",

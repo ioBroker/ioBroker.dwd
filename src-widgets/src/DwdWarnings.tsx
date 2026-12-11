@@ -53,6 +53,8 @@ interface DwdWarningsRxData {
     layout: 'normal' | 'small';
     /** Instance number of the dwd adapter, e.g. `0` */
     instance: string;
+    /** `region` (default) - the warnings of the district, `warncell` - those of the configured warncell */
+    source: 'region' | 'warncell';
     /** Which `warning<n>` channel to show */
     warning: string | number;
     /** Format of the begin/end timestamps, vis-1 token syntax */
@@ -117,6 +119,17 @@ export default class DwdWarnings extends Generic<DwdWarningsRxData, DwdWarningsS
                             isShort: true,
                             default: '0',
                             label: 'instance',
+                            hidden: '!!data.useOids',
+                        },
+                        {
+                            name: 'source',
+                            type: 'select',
+                            default: 'region',
+                            label: 'source',
+                            options: [
+                                { value: 'region', label: 'source_region' },
+                                { value: 'warncell', label: 'source_warncell' },
+                            ],
                             hidden: '!!data.useOids',
                         },
                         {
@@ -205,11 +218,15 @@ export default class DwdWarnings extends Generic<DwdWarningsRxData, DwdWarningsS
         return value === null || value === undefined ? '' : String(value);
     }
 
-    /** `dwd.<instance>.warning<n>` - the first channel is `warning` without a number */
+    /**
+     * `dwd.<instance>.warning<n>` or `dwd.<instance>.warncell.warning<n>` - the first channel is
+     * `warning` without a number
+     */
     private channel(): string {
         const instance = parseInt(String(this.state.rxData.instance ?? '0'), 10) || 0;
         const warning = parseInt(String(this.state.rxData.warning ?? '0'), 10) || 0;
-        return `dwd.${instance}.warning${warning || ''}`;
+        const folder = this.state.rxData.source === 'warncell' ? 'warncell.' : '';
+        return `dwd.${instance}.${folder}warning${warning || ''}`;
     }
 
     /**

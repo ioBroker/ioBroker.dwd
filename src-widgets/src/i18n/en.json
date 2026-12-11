@@ -1,6 +1,9 @@
 {
     "custom_oids": "Object IDs",
     "instance": "Instance",
+    "source": "Source",
+    "source_region": "Region (district)",
+    "source_warncell": "Warncell (municipality)",
     "layout": "Layout",
     "layout_normal": "Full warning",
     "layout_small": "Compact",

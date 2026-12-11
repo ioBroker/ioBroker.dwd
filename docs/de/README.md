@@ -103,6 +103,7 @@ Widget-Set `dwd`, Widget `DWD-Warnungen`.
 | --- | --- |
 | **Layout** | `Vollständige Warnung` — Überschrift, Beschreibung, Zeitraum und Handlungsempfehlung. `Kompakt` — eine Zeile mit dem kurzen Warntext. |
 | **Instanz** | welche `dwd`-Instanz gelesen wird |
+| **Quelle** | `Region (Landkreis)` — die Warnungen unter `dwd.0.warning…`. `Warnzelle (Gemeinde)` — die Warnungen der im Adapter eingestellten Warnzelle unter `dwd.0.warncell.warning…`. Vorgabe `Region (Landkreis)`. |
 | **Warnung** | Nummer der Warnung. `0` ist die schwerste (Kanal `warning`), `1` steht für `warning1` usw. |
 | **Zeitformat** | wie Beginn und Ende ausgegeben werden. Platzhalter: `YYYY`, `YY`, `MM`, `DD`, `hh`, `mm`, `ss`. Vorgabe `DD.MM hh:mm`. Nur im vollständigen Layout. |
 | **Handlungsempfehlung anzeigen** | zeigt `instruction` — die Empfehlung des DWD. Sie ist oft leer. Nur im vollständigen Layout. |

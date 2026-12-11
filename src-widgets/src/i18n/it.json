@@ -1,6 +1,9 @@
 {
     "custom_oids": "ID oggetto",
     "instance": "Istanza",
+    "source": "Fonte",
+    "source_region": "Regione (distretto)",
+    "source_warncell": "Cella di allerta (comune)",
     "layout": "Layout",
     "layout_normal": "Avviso completo",
     "layout_small": "Compatto",

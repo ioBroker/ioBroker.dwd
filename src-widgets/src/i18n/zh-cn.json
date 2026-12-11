@@ -1,6 +1,9 @@
 {
     "custom_oids": "对象 ID",
     "instance": "实例",
+    "source": "来源",
+    "source_region": "地区（县）",
+    "source_warncell": "预警单元（市镇）",
     "layout": "布局",
     "layout_normal": "完整警告",
     "layout_small": "紧凑",

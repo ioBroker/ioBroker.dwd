@@ -1,6 +1,9 @@
 {
     "custom_oids": "ID de objeto",
     "instance": "Instancia",
+    "source": "Fuente",
+    "source_region": "Región (distrito)",
+    "source_warncell": "Celda de aviso (municipio)",
     "layout": "Diseño",
     "layout_normal": "Aviso completo",
     "layout_small": "Compacto",
