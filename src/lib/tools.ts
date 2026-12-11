@@ -42,10 +42,19 @@ function parseBody<T>(body: string, cb: GetFileCallback<T>): void {
  * @param url http(s) URL or a path to a local file
  * @param cb called with the parsed file or an error text
  * @param retries how often a failed HTTP request is repeated, 3 by default
+ * @param timeout timeout of one HTTP request in ms, 15000 by default
  */
-export function getFile<T = DwdWarningsFile>(url: string, cb: GetFileCallback<T>, retries?: number): void {
+export function getFile<T = DwdWarningsFile>(
+    url: string,
+    cb: GetFileCallback<T>,
+    retries?: number,
+    timeout?: number,
+): void {
     if (retries === undefined) {
         retries = 3;
+    }
+    if (timeout === undefined) {
+        timeout = 15000;
     }
 
     if (!url.match(/^http:\/\/|^https:\/\//)) {
@@ -65,7 +74,7 @@ export function getFile<T = DwdWarningsFile>(url: string, cb: GetFileCallback<T>
             // and `parseBody` has to strip the wrapper first.
             .get<string>(url, {
                 httpsAgent: agent,
-                timeout: 15000,
+                timeout,
                 responseType: 'text',
                 headers: { 'User-Agent': 'Mozilla/5.0 ioBroker DWD Adapter' },
             })
@@ -92,8 +101,12 @@ export function getFile<T = DwdWarningsFile>(url: string, cb: GetFileCallback<T>
 }
 
 /** `getFile()` as a promise. Never rejects, the error text is returned instead. */
-export function getFileAsync<T>(url: string, retries?: number): Promise<{ error: string | null; data: T | null }> {
-    return new Promise(resolve => getFile<T>(url, (error, data) => resolve({ error, data }), retries));
+export function getFileAsync<T>(
+    url: string,
+    retries?: number,
+    timeout?: number,
+): Promise<{ error: string | null; data: T | null }> {
+    return new Promise(resolve => getFile<T>(url, (error, data) => resolve({ error, data }), retries, timeout));
 }
 
 /**

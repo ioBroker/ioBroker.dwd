@@ -10,6 +10,9 @@ export const WARNCELL_ID_PATTERN = /^[78]\d{8}$/;
 
 const GEOSERVER = 'https://maps.dwd.de/geoserver/dwd/ows';
 
+/** Timeout of one geoserver request in ms - with a cold cache the geoserver sometimes needs more than 15 s */
+export const GEOSERVER_TIMEOUT = 30_000;
+
 /** The attributes requested from `dwd:Warnungen_Gemeinden` - leaving out the geometry keeps the answer small */
 const WARNING_PROPERTIES = [
     'AREADESC',
