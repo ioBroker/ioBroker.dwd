@@ -36,26 +36,29 @@ function parseBody<T>(body: string, cb: GetFileCallback<T>): void {
     cb(null, data);
 }
 
+/** Options of `getFile()` */
+export interface GetFileOptions {
+    /**
+     * Schedules the next attempt after a failed request. Pass the adapter's `setTimeout`, so that a pending
+     * retry is cleared when the adapter unloads.
+     */
+    setTimeout: (callback: () => void, ms: number) => void;
+    /** How often a failed HTTP request is repeated, 3 by default */
+    retries?: number;
+    /** Timeout of one HTTP request in ms, 15000 by default */
+    timeout?: number;
+}
+
 /**
  * Read a JSON(P) file from an URL or - for the tests - from a local file.
  *
  * @param url http(s) URL or a path to a local file
  * @param cb called with the parsed file or an error text
- * @param retries how often a failed HTTP request is repeated, 3 by default
- * @param timeout timeout of one HTTP request in ms, 15000 by default
+ * @param options timer for the retries, number of retries and timeout
  */
-export function getFile<T = DwdWarningsFile>(
-    url: string,
-    cb: GetFileCallback<T>,
-    retries?: number,
-    timeout?: number,
-): void {
-    if (retries === undefined) {
-        retries = 3;
-    }
-    if (timeout === undefined) {
-        timeout = 15000;
-    }
+export function getFile<T = DwdWarningsFile>(url: string, cb: GetFileCallback<T>, options: GetFileOptions): void {
+    const retries = options.retries ?? 3;
+    const timeout = options.timeout ?? 15000;
 
     if (!url.match(/^http:\/\/|^https:\/\//)) {
         parseBody(readFileSync(url).toString(), cb);
@@ -82,7 +85,7 @@ export function getFile<T = DwdWarningsFile>(
                 if (response.status === 200) {
                     parseBody(response.data, cb);
                 } else if (remaining > 0) {
-                    setTimeout(() => attempt(remaining - 1), 2000);
+                    options.setTimeout(() => attempt(remaining - 1), 2000);
                 } else {
                     cb(`${READ_ERROR_PREFIX}: HTTP ${response.status}`, null);
                 }
@@ -90,7 +93,7 @@ export function getFile<T = DwdWarningsFile>(
             .catch((error: AxiosError) => {
                 if (remaining > 0) {
                     const delay = error.code === 'EPROTO' || error.code === 'ECONNRESET' ? 3000 : 2000;
-                    setTimeout(() => attempt(remaining - 1), delay);
+                    options.setTimeout(() => attempt(remaining - 1), delay);
                 } else {
                     cb(`${READ_ERROR_PREFIX}: ${error}`, null);
                 }
@@ -103,10 +106,9 @@ export function getFile<T = DwdWarningsFile>(
 /** `getFile()` as a promise. Never rejects, the error text is returned instead. */
 export function getFileAsync<T>(
     url: string,
-    retries?: number,
-    timeout?: number,
+    options: GetFileOptions,
 ): Promise<{ error: string | null; data: T | null }> {
-    return new Promise(resolve => getFile<T>(url, (error, data) => resolve({ error, data }), retries, timeout));
+    return new Promise(resolve => getFile<T>(url, (error, data) => resolve({ error, data }), options));
 }
 
 /**

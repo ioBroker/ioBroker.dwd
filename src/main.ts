@@ -63,6 +63,10 @@ class Dwd extends utils.Adapter {
     private ioPackage: IoPackage | null = null;
     private isStopped = false;
     private killSwitchTimeout: ioBroker.Timeout | null = null;
+    /** `getFile()` schedules its retries with the adapter's timer, which is cleared on unload */
+    private readonly retryTimer = (callback: () => void, ms: number): void => {
+        this.setTimeout(callback, ms);
+    };
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({
@@ -256,7 +260,7 @@ class Dwd extends utils.Adapter {
     }
 
     private readWarnings(): void {
-        getFile(this.config.url, (err, data) => void this.processFile(err, data));
+        getFile(this.config.url, (err, data) => void this.processFile(err, data), { setTimeout: this.retryTimer });
     }
 
     private async placeWarning(channelName: string, warning?: DwdWarning): Promise<void> {
@@ -393,8 +397,7 @@ class Dwd extends utils.Adapter {
         if (!name) {
             const { error, data } = await getFileAsync<WfsFeatureCollection<WarncellAreaProperties>>(
                 warncellAreaUrl(warncellId),
-                1,
-                GEOSERVER_TIMEOUT,
+                { setTimeout: this.retryTimer, retries: 1, timeout: GEOSERVER_TIMEOUT },
             );
             if (data && Array.isArray(data.features)) {
                 if (!data.features.length) {
@@ -478,8 +481,7 @@ class Dwd extends utils.Adapter {
 
         const { error, data } = await getFileAsync<WfsFeatureCollection<WarncellWarningProperties>>(
             warncellWarningsUrl(warncellId),
-            2,
-            GEOSERVER_TIMEOUT,
+            { setTimeout: this.retryTimer, retries: 2, timeout: GEOSERVER_TIMEOUT },
         );
         if (!data || !Array.isArray(data.features)) {
             // the old values stay, as they do for the region when warnings.json cannot be read

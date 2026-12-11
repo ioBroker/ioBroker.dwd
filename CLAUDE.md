@@ -65,15 +65,19 @@ The integration test requires that **no** js-controller is running on the machin
 
 ### Reading the warnings: `src/lib/tools.ts`
 
-`getFile(url, cb, retries = 3)` fetches the file, or reads it from disk when `url` is not an
-`http(s)://` URL — that second path is what lets the integration test point the adapter at a fixture.
+`getFile(url, cb, { setTimeout, retries = 3, timeout = 15000 })` fetches the file, or reads it from disk
+when `url` is not an `http(s)://` URL — that second path is what lets the integration test point the adapter
+at a fixture. `setTimeout` is required: the adapter passes its own timer (`retryTimer`), so `tools.ts` never
+uses the global one (repochecker S5005) and a pending retry is cleared on unload.
 
 - The DWD serves the file as **JSONP** (`warnWetter.loadWarnings({...});`). `responseType: 'text'` keeps
   axios from parsing it, `parseBody()` strips the wrapper up to the last `}` and then `JSON.parse`s.
   A body that cannot be parsed is dumped next to the module as `problem.json`.
 - `rejectUnauthorized: false` **and** `maxCachedSessions: 0` on the https agent — the latter disables TLS
   session resumption and works around `EPROTO` against the DWD server.
-- Failed requests are retried up to 3 times, 3 s apart for `EPROTO`/`ECONNRESET`, 2 s otherwise.
+- Failed requests are retried up to 3 times, 3 s apart for `EPROTO`/`ECONNRESET`, 2 s otherwise. The
+  geoserver requests of the warncell use 30 s per request (`GEOSERVER_TIMEOUT`) and fewer retries; the worst
+  case of all requests together is documented next to `KILL_SWITCH_TIMEOUT` and must stay below it.
 - `sort()` orders the warnings of a region: highest `level` first, then earliest `start`, then latest
   `end`, then `type`. Missing entries sort to the end, so `warnings[c]` is `undefined` for the channels
   that have no warning and `placeWarning()` clears them.
@@ -158,7 +162,7 @@ Below the settings the dialog lists the **currently active warnings** (`_cur*` i
 All ten blocks are always in the file; which ones are visible is decided at runtime. The same ten
 blocks exist a second time as `_wc*` for `warncell.warning<n>`, additionally hidden by `!data.warncellId`. The items are
 generated, so if the shape has to change, change all ten. Requires admin >= 7.1.0 for `state` and a
-newer one for `dependsOnStates` - `common.globalDependencies` already asks for `admin >= 7.6.17`. The region list is a hard-coded
+newer one for `dependsOnStates` - `common.globalDependencies` already asks for `admin >= 7.6.20`. The region list is a hard-coded
 `autocomplete` with `noTranslation: true` — the entries must match `regionName` in `warnings.json`
 character for character, otherwise no warning is ever found.
 
