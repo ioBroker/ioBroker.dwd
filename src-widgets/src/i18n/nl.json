@@ -1,6 +1,9 @@
 {
     "custom_oids": "Object-IDs",
     "instance": "Instantie",
+    "source": "Bron",
+    "source_region": "Regio (district)",
+    "source_warncell": "Waarschuwingscel (gemeente)",
     "layout": "Weergave",
     "layout_normal": "Volledige waarschuwing",
     "layout_small": "Compact",

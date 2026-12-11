@@ -1,6 +1,9 @@
 {
     "custom_oids": "ID объектов",
     "instance": "Экземпляр",
+    "source": "Источник",
+    "source_region": "Регион (район)",
+    "source_warncell": "Ячейка предупреждений (муниципалитет)",
     "layout": "Вид",
     "layout_normal": "Полное предупреждение",
     "layout_small": "Компактный",

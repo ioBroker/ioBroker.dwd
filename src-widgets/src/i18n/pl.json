@@ -1,6 +1,9 @@
 {
     "custom_oids": "Identyfikatory obiektów",
     "instance": "Instancja",
+    "source": "Źródło",
+    "source_region": "Region (powiat)",
+    "source_warncell": "Komórka ostrzeżeń (gmina)",
     "layout": "Układ",
     "layout_normal": "Pełne ostrzeżenie",
     "layout_small": "Kompaktowy",

@@ -1,6 +1,9 @@
 {
     "custom_oids": "ID d'objets",
     "instance": "Instance",
+    "source": "Source",
+    "source_region": "Région (district)",
+    "source_warncell": "Cellule d'alerte (commune)",
     "layout": "Disposition",
     "layout_normal": "Alerte complète",
     "layout_small": "Compact",

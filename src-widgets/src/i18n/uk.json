@@ -1,6 +1,9 @@
 {
     "custom_oids": "ID об'єктів",
     "instance": "Екземпляр",
+    "source": "Джерело",
+    "source_region": "Регіон (район)",
+    "source_warncell": "Комірка попереджень (громада)",
     "layout": "Вигляд",
     "layout_normal": "Повне попередження",
     "layout_small": "Компактний",
