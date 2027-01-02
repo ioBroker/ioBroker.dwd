@@ -40,13 +40,13 @@ const SOURCE: WebComponentText = {
     es: 'Avisos para',
     pl: 'Ostrzeżenia dla',
     uk: 'Попередження для',
-    'zh-cn': '警告范围',
+    'zh-cn': '预警范围',
 };
 
 const SOURCE_REGION: WebComponentText = {
     en: 'Region',
     de: 'Region',
-    ru: 'Область',
+    ru: 'Регион',
     pt: 'Região',
     nl: 'Regio',
     fr: 'Région',
@@ -54,7 +54,7 @@ const SOURCE_REGION: WebComponentText = {
     es: 'Región',
     pl: 'Region',
     uk: 'Регіон',
-    'zh-cn': '地区',
+    'zh-cn': '区域',
 };
 
 const SOURCE_WARNCELL: WebComponentText = {
@@ -64,7 +64,7 @@ const SOURCE_WARNCELL: WebComponentText = {
     pt: 'Município (célula de aviso)',
     nl: 'Gemeente (waarschuwingscel)',
     fr: "Commune (cellule d'alerte)",
-    it: 'Comune (cella di allerta)',
+    it: 'Comune (cella di avviso)',
     es: 'Municipio (celda de aviso)',
     pl: 'Gmina (komórka ostrzeżeń)',
     uk: 'Громада (комірка попереджень)',
@@ -74,15 +74,15 @@ const SOURCE_WARNCELL: WebComponentText = {
 const SOURCE_HELP: WebComponentText = {
     en: 'The region of the instance settings, or the municipality of their warncell ID',
     de: 'Die Region der Instanzeinstellungen oder die Gemeinde ihrer Warnzellen-ID',
-    ru: 'Область из настроек экземпляра или муниципалитет их ID ячейки предупреждений',
+    ru: 'Регион из настроек экземпляра или муниципалитет их ID ячейки предупреждений',
     pt: 'A região das configurações da instância ou o município do seu ID da célula de aviso',
     nl: 'De regio uit de instantie-instellingen of de gemeente van hun waarschuwingscel-ID',
     fr: "La région des paramètres de l'instance ou la commune de leur ID de cellule d'alerte",
-    it: "La regione delle impostazioni dell'istanza o il comune del loro ID cella di allerta",
+    it: "La regione delle impostazioni dell'istanza o il comune del loro ID cella di avviso",
     es: 'La región de la configuración de la instancia o el municipio de su ID de celda de aviso',
     pl: 'Region z ustawień instancji lub gmina ich ID komórki ostrzeżeń',
     uk: 'Регіон із налаштувань екземпляра або громада їхнього ID комірки попереджень',
-    'zh-cn': '实例设置中的地区，或其预警单元 ID 对应的市镇',
+    'zh-cn': '实例设置中的区域，或其预警单元 ID 对应的市镇',
 };
 
 /**

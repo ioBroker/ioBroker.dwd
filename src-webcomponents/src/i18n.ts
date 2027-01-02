@@ -22,7 +22,7 @@ const WORDS: Record<string, Record<WordKey, string>> = {
         details: 'Ganze Warnung anzeigen',
     },
     ru: {
-        noWarning: 'Нет предупреждений',
+        noWarning: 'Нет предупреждения',
         chooseInstance: 'Выберите экземпляр DWD в настройках',
         noChannel: 'Адаптер не создаёт это предупреждение: увеличьте количество предупреждений в настройках экземпляра',
         noWarncell: 'В настройках экземпляра не задан ID ячейки предупреждений',
@@ -50,10 +50,10 @@ const WORDS: Record<string, Record<WordKey, string>> = {
         details: "Afficher l'alerte complète",
     },
     it: {
-        noWarning: 'Nessun avviso',
+        noWarning: 'Nessuna allerta',
         chooseInstance: "Scegli un'istanza DWD nelle impostazioni",
         noChannel: "Non creato dall'adattatore: aumenta il numero di avvisi nelle impostazioni dell'istanza",
-        noWarncell: "Nessun ID cella di allerta impostato nelle impostazioni dell'istanza",
+        noWarncell: "Nessun ID cella di avviso impostato nelle impostazioni dell'istanza",
         details: "Mostra l'avviso completo",
     },
     es: {
@@ -64,25 +64,25 @@ const WORDS: Record<string, Record<WordKey, string>> = {
         details: 'Mostrar el aviso completo',
     },
     pl: {
-        noWarning: 'Brak ostrzeżeń',
+        noWarning: 'Brak ostrzeżenia',
         chooseInstance: 'Wybierz instancję DWD w ustawieniach',
         noChannel: 'Nie utworzone przez adapter: zwiększ liczbę ostrzeżeń w ustawieniach instancji',
         noWarncell: 'W ustawieniach instancji nie ustawiono ID komórki ostrzeżeń',
         details: 'Pokaż całe ostrzeżenie',
     },
     uk: {
-        noWarning: 'Немає попереджень',
+        noWarning: 'Немає попередження',
         chooseInstance: 'Виберіть екземпляр DWD у налаштуваннях',
         noChannel: 'Адаптер не створює це попередження: збільште кількість попереджень у налаштуваннях екземпляра',
         noWarncell: 'У налаштуваннях екземпляра не задано ID комірки попереджень',
         details: 'Показати все попередження',
     },
     'zh-cn': {
-        noWarning: '无警告',
+        noWarning: '无预警',
         chooseInstance: '请在设置中选择 DWD 实例',
-        noChannel: '适配器未创建此警告：请在实例设置中增加警告数量',
+        noChannel: '适配器未创建此预警：请在实例设置中增加预警数量',
         noWarncell: '实例设置中未设置预警单元 ID',
-        details: '显示完整警告',
+        details: '显示完整预警',
     },
 };
 

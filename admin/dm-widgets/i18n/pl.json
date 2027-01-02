@@ -3,12 +3,12 @@
     "dwddm_icon": "Ikona",
     "dwddm_instance": "Instancja",
     "dwddm_name": "Nazwa",
-    "dwddm_no_warning": "Brak ostrzeżeń",
+    "dwddm_no_warning": "Brak ostrzeżenia",
     "dwddm_show_instruction": "Pokaż zalecenia",
     "dwddm_show_period": "Pokaż okres",
     "dwddm_time_format": "Format czasu",
-    "dwddm_time_format_tooltip": "Symbole: YYYY, YY, MM, DD, hh, mm, ss",
+    "dwddm_time_format_tooltip": "Symbole zastępcze: YYYY, YY, MM, DD, hh, mm, ss",
     "dwddm_title": "Ostrzeżenie DWD",
-    "dwddm_warning": "Ostrzeżenie",
-    "dwddm_warning_tooltip": "0 to najpoważniejsze aktualnie aktywne ostrzeżenie."
+    "dwddm_warning": "Numer ostrzeżenia",
+    "dwddm_warning_tooltip": "0 to najpoważniejsze obecnie aktywne ostrzeżenie."
 }
