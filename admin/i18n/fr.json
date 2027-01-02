@@ -3,7 +3,7 @@
     "Create states for rainradar": "Créez des objets pour inclure un radar de pluie dans votre visualisation.",
     "Current warnings": "Alertes actuelles",
     "Current warnings for the warncell": "Alertes actuelles pour la cellule d'alerte",
-    "Description": "Description",
+    "Description": "La description",
     "End": "Fin",
     "Get map for warning": "Obtenir la carte pour l'avertissement",
     "Headline": "Titre",
@@ -15,7 +15,7 @@
     "Region": "Région",
     "Severity": "Gravité",
     "The ID of a municipality has 9 digits and starts with 7 or 8": "L'ID d'une commune comporte 9 chiffres et commence par 7 ou 8",
-    "Type": "Type",
+    "Type": "Taper",
     "Warncell ID": "ID de cellule d'alerte",
     "Weather Warnings from German Weather Service (DWD)": "Avertissements météorologiques du service météorologique allemand (DWD)",
     "no map": "pas de carte"
