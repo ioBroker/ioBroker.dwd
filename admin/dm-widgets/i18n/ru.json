@@ -1,14 +1,14 @@
 {
     "DwdWarnings": "Предупреждение DWD",
-    "dwddm_icon": "Значок",
+    "dwddm_icon": "Иконка",
     "dwddm_instance": "Экземпляр",
     "dwddm_name": "Имя",
-    "dwddm_no_warning": "Нет предупреждений",
+    "dwddm_no_warning": "Нет предупреждения",
     "dwddm_show_instruction": "Показывать рекомендации",
     "dwddm_show_period": "Показывать период",
     "dwddm_time_format": "Формат времени",
-    "dwddm_time_format_tooltip": "Подстановки: YYYY, YY, MM, DD, hh, mm, ss",
+    "dwddm_time_format_tooltip": "Заполнители: YYYY, YY, MM, DD, hh, mm, ss",
     "dwddm_title": "Предупреждение DWD",
-    "dwddm_warning": "Предупреждение",
-    "dwddm_warning_tooltip": "0 - самое серьёзное активное предупреждение."
+    "dwddm_warning": "Номер предупреждения",
+    "dwddm_warning_tooltip": "0 — самое серьёзное из активных предупреждений."
 }
